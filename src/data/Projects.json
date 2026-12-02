@@ -105,7 +105,7 @@
   {
     "slug": "juicytales-website",
     "name": "Juicy Tales Website",
-    "description": "The official website for Juicy Tales' poems, prose, and stories",
+    "description": "A prototype website for my friend Jay's writing, where each piece plays out passage by passage, typed across the screen over a music track.",
     "repoUrl": "https://github.com/Jnxvln/juicy-tales-website",
     "websiteUrl": "https://juicy-tales-website.vercel.app/",
     "thumbnail": "/images/thumbnails/thumb_juicytales.png",
@@ -121,13 +121,13 @@
       {
         "id": "p1",
         "type": "paragraph",
-        "text": "Juicy Tales is a client website prototype for an author who likes to write prose, stories, and occasionally lyrics for music. The prototype was never finished before the project got canceled, but I was given permission to use it as a portfolio piece.",
+        "text": "Juicy Tales is a website prototype for my friend Jay, who writes poems, prose, and short stories. I built it from April to June 2024 with Next.js, React, TypeScript, Tailwind, and Sass. I set it aside unfinished when my CHLM projects needed the time, and since Jay hasn't written new pieces or wanted a domain yet, it's stayed on the back burner. Jay gave me permission to show it as a portfolio piece. Two pieces are playable, \"The Juice\" and \"The Carnival Mind\". The rest of the titles on the menu, and the About page, haven't been built yet.",
         "images": []
       },
       {
         "id": "p2",
         "type": "paragraph",
-        "text": "This project was a new type of challenge for me: an audiovisual storytelling system, where a story plays out letter-by-letter across a music track for an emotional undercurrent. The client wanted it to reflect how he wrote: one segment at a time on its own card. He had a pile of cards that were numbered, and he would read them sequentially. The dramatic pauses between cards gave a heaviness I thought we could emulate for a more dramatic effect.",
+        "text": "The idea came from how Jay wrote. He put each passage on its own numbered card and read them in order, and the pauses between cards gave the writing its weight. I wanted the site to feel the same way. When you press Begin, the title fades out, a music track starts, and the first passage types itself out letter by letter over a dark illustration. You scroll down for the next one. Each passage starts typing when it comes into view and stops when you scroll past it.",
         "images": [
           { "src": "/images/details/juicy_tales/juicy_tales_details.png", "alt": "The Carnival Mind poem page on Juicy Tales, with the opening lines above a dark, gothic illustration" }
         ]
@@ -135,13 +135,20 @@
       {
         "id": "p3",
         "type": "paragraph",
-        "text": "The site was created with React and TypeScript using the Next.js metaframework, with Tailwind for styling. There were plans to incorporate the Prisma ORM atop a PostgreSQL database for storing the writings and site settings.",
+        "text": "The typing comes from the typewriter-effect package, the fades and scroll triggers from Framer Motion, and the music from react-use-audio-player. The music waits for the Begin button on purpose, because not everyone likes music that starts on its own, so visitors choose when it begins. Since the experience depends on sound, first-time visitors also get a small reminder to turn their volume up, with a \"Don't Remind Me\" button that's saved in localStorage. Most of the illustrations are AI-generated, with a couple of free stock photos, and the music tracks are free stock placeholders I expect to replace.",
         "images": []
       },
       {
         "id": "p4",
         "type": "paragraph",
-        "text": "It makes heavy use of the `typewriter-effect` package for the actual display of the story content, with `react-use-audio-player` and `framer-motion` for controlling the more audiovisual aspects."
+        "text": "I built the first story page the slow way: every passage had its own ref, its own animation hooks, and its own typewriter, copied and adjusted by hand. Before adding a second piece, I wrote a developer notes file describing how that page worked, then pulled the repeated parts into a reusable `LiteratureStanza` component. After that, each piece's text lived in a JSON file, and adding a new piece meant adding text and images instead of copying hundreds of lines of code. \"The Carnival Mind\" was the test that the component actually worked. Storing the writing in a PostgreSQL database with Prisma was planned for later but never started.",
+        "images": []
+      },
+      {
+        "id": "p5",
+        "type": "paragraph",
+        "text": "In August 2026 I brought the project up to date. Next.js 14 had stopped getting security patches, so I moved to Next.js 16 and React 19. I removed NextUI instead of migrating it, since it was only ever a wrapper and crashed under React 19, and that alone cut about 240 packages. The build passed, but the story title's color animation had quietly broken. Turbopack ignores the :export block that Sass uses to share values with TypeScript, so the color arrived as the string \"undefined\". Moving those colors into a plain TypeScript file fixed it, and it taught me that a passing build doesn't prove the app works.",
+        "images": []
       }
     ],
     "featured": false
