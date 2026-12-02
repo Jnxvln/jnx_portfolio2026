@@ -359,7 +359,7 @@
     "description": "A custom RFID employee timeclock built from scratch on the ESP32, with OLED screen and buzzer feedback.",
     "repoUrl": "https://github.com/Jnxvln/JxPunchKit",
     "websiteUrl": "",
-    "thumbnail": "/images/thumbnails/project_placeholder.png",
+    "thumbnail": "/images/thumbnails/thumb_punchkit.webp",
     "pageContent": [
       {
         "id": "p1",
@@ -383,13 +383,16 @@
         "type": "paragraph",
         "text": "The prototype is an ESP32 on a breadboard with an RC522 RFID reader, a small SSD1306 OLED screen, a DS3231 real-time clock, and a buzzer. Scanning a registered fob or card clocks that employee in or out based on their current status, and the screen shows their name, IN or OUT, and the time. Each result gets its own beep pattern, so it's clear without looking whether a punch worked, came from the admin card, or came from an unknown card. A short cooldown keeps a single tap from punching twice. The clock stores UTC and converts to local time with one offset constant, so a daylight saving change is a one-line edit. I also reworked the buzzer, screen, and cooldown to use non-blocking timing, so the device stays responsive instead of freezing while a beep plays.",
         "images": [
-          { "src": "/images/details/punchkit/punchkit_detail.png", "alt": "ESP32 board on a red breakout PCB next to a small display showing live temperature, humidity, and pressure readings" }
+          { "src": "/images/details/punchkit/punchkit_detail2.webp", "alt": "Top-down view of the PunchKit prototype on a breadboard, with an ESP32, an RC522 RFID reader, a small OLED screen, and a buzzer wired together with jumper wires" }
         ]
       },
       {
         "id": "p5",
         "type": "paragraph",
-        "text": "It's still a work in progress, and the rest is planned. Punches will be saved to a database, or possibly synced to Google Sheets, instead of only being shown on screen. Fobs and cards will be registered and unregistered from the device, and the admin card will trigger a timesheet report on a small dashboard. Last comes an enclosure that keeps moisture out while still letting heat escape. It's been a fun way to learn electronics, and it's headed toward something the office can actually use."
+        "text": "It's still a work in progress, and the rest is planned. Punches will be saved to a database, or possibly synced to Google Sheets, instead of only being shown on screen. Fobs and cards will be registered and unregistered from the device, and the admin card will trigger a timesheet report on a small dashboard. Last comes an enclosure that keeps moisture out while still letting heat escape. It's been a fun way to learn electronics, and it's headed toward something the office can actually use.",
+        "images": [
+          { "src": "/images/details/punchkit/punchkit_detail1.webp", "alt": "Angled close-up of the PunchKit breadboard, with colored jumper wires running between the ESP32, the screens, and the RFID reader, and blue RFID fobs on the workbench mat behind it" }
+        ]
       }
     ],
     "stack": [
