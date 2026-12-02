@@ -56,7 +56,7 @@ export default function Home() {
 					<div class="flex flex-col gap-4 md:flex-row">
 						{/* Image */}
 						<div>
-							<img class="w-auto max-w-75" src="/images/esp32_project.png" alt="An ESP32 project" />
+							<img class="w-auto max-w-75" src="/images/details/punchkit/punchkit_detail2.webp" alt="My ESP32 timeclock prototype on a breadboard, wired to an RFID reader, a small OLED screen, and a buzzer" />
 						</div>
 
 						{/* Article */}
