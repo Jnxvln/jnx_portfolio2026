@@ -1,6 +1,6 @@
 # Justin Cox — Portfolio
 
-My personal portfolio, live at [jnx-portfolio2026.vercel.app](https://jnx-portfolio2026.vercel.app/). It's deliberately simple: a short intro, a filterable list of projects, and a details page for each project.
+My personal portfolio, live at [justinkcox.com](https://justinkcox.com). It's deliberately simple: a short intro, a filterable list of projects, and a details page for each project.
 
 Built with [SolidStart](https://start.solidjs.com), SolidJS, TypeScript, and Tailwind CSS.
 
