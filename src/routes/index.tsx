@@ -40,7 +40,7 @@ export default function Home() {
 					</div>
 
 					<div>
-						<img src="/images/justin_avatar.jpg" alt="Portrait of Justin" class="w-full h-auto max-w-[200px] md:max-w-sm mx-auto rounded-lg" />
+						<img src="/images/justin_avatar.jpg" alt="Portrait of Justin" width="2048" height="2048" class="w-full h-auto max-w-[200px] md:max-w-sm mx-auto rounded-lg" />
 					</div>
 				</article>
 			</div>
