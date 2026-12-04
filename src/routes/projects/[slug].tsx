@@ -1,5 +1,6 @@
 import { useParams } from "@solidjs/router";
 import { createMemo, For, Show } from "solid-js";
+import { CodeXml, ExternalLink } from "lucide-solid";
 import PageMeta from "~/components/PageMeta";
 import PageTitle from "~/components/PageTitle";
 import NotFoundContent from "~/components/NotFoundContent";
@@ -8,7 +9,8 @@ import { PageBlockRenderer } from "~/components/PageBlockRenderer";
 import { formatDateMDY } from "~/lib/formatDate";
 import { findProject } from "~/lib/projects";
 
-const linkClass = "font-bold text-gray-700 hover:text-gray-900 hover:underline";
+const actionClass =
+	"inline-flex items-center gap-2 rounded-lg border-2 px-5 py-2 font-semibold shadow-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function ProjectDetail() {
 	const params = useParams();
@@ -54,20 +56,8 @@ export default function ProjectDetail() {
 							</For>
 						</ul>
 
-						<div class="flex gap-4 text-sm">
-							<Show when={project().repoUrl}>
-								<a
-									href={project().repoUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									title={`View ${project().name} source on GitHub`}
-									aria-label={`View ${project().name} source code on GitHub, opens in a new tab`}
-									class={linkClass}
-								>
-									Source
-								</a>
-							</Show>
-
+						{/* Live Site is the primary action (filled), Source is secondary (outlined) */}
+						<div class="flex flex-wrap gap-3">
 							<Show when={project().websiteUrl}>
 								<a
 									href={project().websiteUrl}
@@ -75,9 +65,24 @@ export default function ProjectDetail() {
 									rel="noopener noreferrer"
 									title={`Visit live site for ${project().name}`}
 									aria-label={`Visit live site for ${project().name}, opens in a new tab`}
-									class={linkClass}
+									class={`${actionClass} border-button bg-button text-white hover:border-button-hover hover:bg-button-hover`}
 								>
 									Live Site
+									<ExternalLink size={18} aria-hidden="true" />
+								</a>
+							</Show>
+
+							<Show when={project().repoUrl}>
+								<a
+									href={project().repoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									title={`View ${project().name} source on GitHub`}
+									aria-label={`View ${project().name} source code on GitHub, opens in a new tab`}
+									class={`${actionClass} border-button text-button hover:bg-button hover:text-white`}
+								>
+									Source
+									<CodeXml size={18} aria-hidden="true" />
 								</a>
 							</Show>
 						</div>
