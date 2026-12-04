@@ -1,35 +1,33 @@
-import { Title } from "@solidjs/meta";
 import { useParams } from "@solidjs/router";
 import { createMemo, For, Show } from "solid-js";
+import PageMeta from "~/components/PageMeta";
 import PageTitle from "~/components/PageTitle";
 import NotFoundContent from "~/components/NotFoundContent";
 import ZoomableImage from "~/components/ZoomableImage";
 import { PageBlockRenderer } from "~/components/PageBlockRenderer";
 import { formatDateMDY } from "~/lib/formatDate";
-import type { ProjectType } from "~/types/project";
-import allProjects from "~/data/Projects.json";
+import { findProject } from "~/lib/projects";
+
+const linkClass = "font-bold text-gray-700 hover:text-gray-900 hover:underline";
 
 export default function ProjectDetail() {
 	const params = useParams();
-
-	const project = createMemo(() =>
-		(allProjects as unknown as ProjectType[]).find((p) => p.slug === params.slug)
-	);
+	const project = createMemo(() => findProject(params.slug ?? ""));
 
 	return (
-		<Show when={project()} fallback={<NotFoundContent title="Project Not Found"/>}>
+		<Show when={project()} fallback={<NotFoundContent title="Project Not Found" />}>
 			{(project) => (
 				<div>
-					<Title>{project().name} | Justin Cox Portfolio</Title>
+					<PageMeta title={project().name} description={project().description} />
 
 					<div class="py-5">
-						<PageTitle title={project().name} isCentered/>
+						<PageTitle title={project().name} isCentered />
 					</div>
 
 					<div class="flex flex-col gap-6 max-w-5xl mx-auto px-8 pb-12">
 						<p>
 							<a href="/projects" class="text-white px-4 py-2 rounded-lg bg-button hover:bg-button-hover">
-								<span>&larr; Back to Projects</span>
+								&larr; Back to Projects
 							</a>
 						</p>
 
@@ -57,34 +55,34 @@ export default function ProjectDetail() {
 						</ul>
 
 						<div class="flex gap-4 text-sm">
-							{project().repoUrl && (
+							<Show when={project().repoUrl}>
 								<a
 									href={project().repoUrl}
 									target="_blank"
 									rel="noopener noreferrer"
 									title={`View ${project().name} source on GitHub`}
 									aria-label={`View ${project().name} source code on GitHub, opens in a new tab`}
-									class="font-bold text-gray-700 hover:text-gray-900 hover:underline"
+									class={linkClass}
 								>
 									Source
 								</a>
-							)}
+							</Show>
 
-							{project().websiteUrl && (
+							<Show when={project().websiteUrl}>
 								<a
 									href={project().websiteUrl}
 									target="_blank"
 									rel="noopener noreferrer"
 									title={`Visit live site for ${project().name}`}
 									aria-label={`Visit live site for ${project().name}, opens in a new tab`}
-									class="font-bold text-gray-700 hover:text-gray-900 hover:underline"
+									class={linkClass}
 								>
 									Live Site
 								</a>
-							)}
+							</Show>
 						</div>
 
-						<Show when={project().pageContent && project().pageContent!.length > 0}>
+						<Show when={project().pageContent?.length}>
 							<div class="flex flex-col">
 								<For each={project().pageContent}>
 									{(block, i) => <PageBlockRenderer block={block} index={i()} />}

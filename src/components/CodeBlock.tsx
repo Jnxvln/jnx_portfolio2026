@@ -1,11 +1,9 @@
-import { Component } from 'solid-js';
-import { Highlight } from 'solid-highlight';
-import '~/lib/prism'
-import 'prismjs/components/prism-typescript';
-// import 'prismjs/themes/prism-okaidia.min.css';
+import { Highlight } from "solid-highlight";
+import "~/lib/prism";
+import "prismjs/components/prism-typescript";
 
-const CodeBlock: Component = () => {
-  const tsCode = `if (workdayIdParam) {
+// Decorative snippet (from the CHLM Dashboard) blurred behind the home page hero.
+const SNIPPET = `if (workdayIdParam) {
   const workdayId = parseInt(workdayIdParam, 10);
   if (!isNaN(workdayId)) {
     // Auto-expand the workday
@@ -22,17 +20,16 @@ if (haulIdParam) {
 
     // Remove highlight after 3 seconds
     setTimeout(() => {
-    highlightHaulId.value = null;
+      highlightHaulId.value = null;
     }, 3000);
   }
 }
-  `;
+`;
 
-  return (
-    <div class="select-none cursor-default opacity-70 animate-[fadein_500ms_ease]">
-      <Highlight language="typescript">{tsCode}</Highlight>
-    </div>
-  );
-};
-
-export default CodeBlock;   
+export default function CodeBlock() {
+	return (
+		<div class="select-none cursor-default opacity-70 animate-[fadein_500ms_ease]">
+			<Highlight language="typescript">{SNIPPET}</Highlight>
+		</div>
+	);
+}

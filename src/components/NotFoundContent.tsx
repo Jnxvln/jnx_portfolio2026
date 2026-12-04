@@ -1,21 +1,23 @@
-import {Title} from "@solidjs/meta";
-import {HttpStatusCode} from "@solidjs/start";
+import { HttpStatusCode } from "@solidjs/start";
+import PageMeta from "~/components/PageMeta";
 import PageTitle from "~/components/PageTitle";
 import InlineLink from "~/components/InlineLink";
 
 export default function NotFoundContent(props: { title?: string }) {
+	const title = () => props.title ?? "Page Not Found";
+
 	return (
 		<div class="px-8">
-			<Title>Not Found</Title>
-			<HttpStatusCode code={404}/>
-			<div>
-				<div class="py-5">
-					<PageTitle title={props.title ?? "Page Not Found"}/>
-				</div>
-				<div class="flex flex-col gap-2">
-					<p>Try using the navigation bar at the top of the page.</p>
-					<p><InlineLink href="/" text="Return home" colored/></p>
-				</div>
+			<PageMeta title={title()} />
+			<HttpStatusCode code={404} />
+			<div class="py-5">
+				<PageTitle title={title()} />
+			</div>
+			<div class="flex flex-col gap-2">
+				<p>Try using the navigation bar at the top of the page.</p>
+				<p>
+					<InlineLink href="/" text="Return home" colored />
+				</p>
 			</div>
 		</div>
 	);

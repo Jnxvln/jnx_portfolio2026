@@ -6,10 +6,7 @@ type SortDropdownProps = {
 export default function SortDropdown(props: SortDropdownProps) {
 	return (
 		<div class="relative">
-
-			{/* I had to use `appearance-none` for the input and sort dropdown to match size.*/}
-			{/* Since that also stripped the dropdown arrow, I provided a basic SVG one below. */}
-
+			{/* `appearance-none` makes the select match the tag input's height, but removes the native arrow, so an SVG arrow replaces it below */}
 			<select
 				value={props.value}
 				onChange={(e) => props.onChange(e.currentTarget.value as "asc" | "desc")}

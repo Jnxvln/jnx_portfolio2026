@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import { MailPlus } from 'lucide-solid'
+import { MailPlus } from "lucide-solid";
 
 export type Social = {
 	id: string;
@@ -93,7 +93,7 @@ export default function ContactLinks() {
 				each={SOCIALS}
 				fallback={
 					<div class={`${padding} rounded-lg bg-neutral-100 text-neutral-500 italic text-[1rem]`}>
-						There are currently no socials to display, try again later.
+						There are currently no socials to display. Try again later.
 					</div>
 				}
 			>

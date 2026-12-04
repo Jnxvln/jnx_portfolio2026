@@ -1,22 +1,17 @@
-import {Title} from "@solidjs/meta";
+import { createSignal } from "solid-js";
+import PageMeta from "~/components/PageMeta";
 import PageTitle from "~/components/PageTitle";
 import ProjectList from "~/components/ProjectList";
-import TagFilter from "~/components/TagFilter";
-import type {ProjectType} from "~/types/project";
-import allProjects from "~/data/Projects.json";
-import {createSignal} from "solid-js";
 import SortDropdown from "~/components/SortDropdown";
+import TagFilter from "~/components/TagFilter";
+import { PROJECTS } from "~/lib/projects";
+
+// Unique tags across every project's stack, alphabetized
+const ALL_TAGS = Array.from(new Set(PROJECTS.flatMap((p) => p.stack))).sort((a, b) => a.localeCompare(b));
 
 export default function Projects() {
-
-	const projects = allProjects as unknown as ProjectType[];
 	const [selectedTags, setSelectedTags] = createSignal<string[]>([]);
 	const [sortOrder, setSortOrder] = createSignal<"asc" | "desc">("desc");
-
-	// Unique tags derived straight from the stack field on each project
-	const allTags = Array.from(
-		new Set(projects.flatMap((p) => p.stack))
-	).sort((a, b) => a.localeCompare(b));
 
 	const addTag = (tag: string) => {
 		setSelectedTags((prev) =>
@@ -28,33 +23,35 @@ export default function Projects() {
 		setSelectedTags((prev) => prev.filter((t) => t.toLowerCase() !== tag.toLowerCase()));
 	};
 
-	const clearTags = () => setSelectedTags([]);
-
 	return (
 		<div class="max-w-5xl mx-auto pb-8">
-			<Title>Projects | Justin Cox Portfolio</Title>
+			<PageMeta
+				title="Projects"
+				description="Websites, internal business tools, and electronics projects by Justin Cox, filterable by tech stack."
+			/>
 			<div class="py-5">
-				<PageTitle title="Projects" isCentered/>
+				<PageTitle title="Projects" isCentered />
 			</div>
 
-			<div class="sticky top-12 z-40 bg-white px-8 py-5 max-w-5xl">
+			{/* Filter bar sticks just below the navbar */}
+			<div class="sticky top-12 z-40 bg-white px-8 py-5">
 				<div class="flex items-end gap-3">
 					<div class="flex-1">
 						<TagFilter
-							allTags={allTags}
+							allTags={ALL_TAGS}
 							selectedTags={selectedTags()}
 							onAdd={addTag}
 							onRemove={removeTag}
-							onClear={clearTags}
+							onClear={() => setSelectedTags([])}
 						/>
 					</div>
-					<SortDropdown value={sortOrder()} onChange={setSortOrder}/>
+					<SortDropdown value={sortOrder()} onChange={setSortOrder} />
 				</div>
 			</div>
 
-			<div class="flex flex-col gap-6 max-w-5xl px-8">
+			<div class="px-8">
 				<ProjectList
-					projects={projects}
+					projects={PROJECTS}
 					selectedTags={selectedTags()}
 					sortOrder={sortOrder()}
 					onTagClick={addTag}

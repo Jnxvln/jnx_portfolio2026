@@ -1,6 +1,6 @@
-import {For} from "solid-js";
-import type {ProjectType} from "~/types/project";
-import {formatDateMDY} from "~/lib/formatDate";
+import { For } from "solid-js";
+import type { ProjectType } from "~/types/project";
+import { formatDateMDY } from "~/lib/formatDate";
 
 type ProjectCardProps = {
 	project: ProjectType;
@@ -8,13 +8,11 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard(props: ProjectCardProps) {
-	const hasDetailsPage = () => Boolean(props.project.pageContent?.length) || !hasLiveSite();
 	const hasLiveSite = () => Boolean(props.project.websiteUrl);
-	const primaryHref = () => hasDetailsPage() ? `/projects/${props.project.slug}` : props.project.websiteUrl;
-	const primaryLinkProps = () =>
-		hasDetailsPage()
-			? {}
-			: {target: "_blank", rel: "noopener noreferrer"};
+	// Cards link to the details page, or straight to the live site when there's no write-up
+	const hasDetailsPage = () => Boolean(props.project.pageContent?.length) || !hasLiveSite();
+	const primaryHref = () => (hasDetailsPage() ? `/projects/${props.project.slug}` : props.project.websiteUrl);
+	const primaryLinkProps = () => (hasDetailsPage() ? {} : { target: "_blank", rel: "noopener noreferrer" });
 
 	return (
 		<article
@@ -35,9 +33,9 @@ export default function ProjectCard(props: ProjectCardProps) {
 
 			<div class="flex flex-1 flex-col gap-3 p-4">
 				<a href={primaryHref()} {...primaryLinkProps()}>
-					<h3 class="text-lg font-semibold text-gray-900 hover:underline">
+					<h2 class="text-lg font-semibold text-gray-900 hover:underline">
 						{props.project.name}
-					</h3>
+					</h2>
 				</a>
 
 				<div class="flex gap-2 text-sm text-gray-600">
@@ -98,7 +96,7 @@ export default function ProjectCard(props: ProjectCardProps) {
 							<a
 								href={`/projects/${props.project.slug}`}
 								title={`View details for ${props.project.name}`}
-								aria-label={`Visit details for ${props.project.name}`}
+								aria-label={`View details for ${props.project.name}`}
 								class="font-bold text-gray-700 hover:text-gray-900 hover:underline"
 							>
 								View Details
