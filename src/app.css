@@ -67,17 +67,16 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
-@media (min-width: 480px) {}
-
+/* Strip Prism's box styling so the hero code reads as a backdrop */
 html pre[class*="language-"] {
   background: transparent;
-  padding: 0;   /* space inside the block */
-  margin: 0;        /* space around the block */
+  padding: 0;
+  margin: 0;
   border-radius: 0;
   font-size: 1.8rem;
 }
 
-/* Hero fadeIn (since `clientOnly` takes time) */
+/* Fades in the hero code once it loads on the client */
 @keyframes fadein {
   from { opacity: 0; }
   to   { opacity: 0.7; }

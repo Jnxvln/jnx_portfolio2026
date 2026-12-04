@@ -1,17 +1,7 @@
-import { query } from "@solidjs/router";
 import projectsData from "~/data/Projects.json";
 import type { ProjectType } from "~/types/project";
 
-export const getProjects = query(async() => {
-	"use server";
-	return projectsData as ProjectType[];
-}, "projects");
+// JSON imports type dates as plain strings, so cast once here for the rest of the app.
+export const PROJECTS = projectsData as ProjectType[];
 
-export const getProjectBySlug = query(async (slug: string) => {
-	"use server";
-	const project = (projectsData as ProjectType[]).find((p) => p.slug === slug);
-	if (!project) {
-		throw new Response(null, { status: 404, statusText: "Not Found" });
-	}
-	return project;
-}, "project-by-slug");
+export const findProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);

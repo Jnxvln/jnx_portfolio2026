@@ -12,6 +12,7 @@
     "noEmit": true,
     "types": ["vite/client", "@solidjs/start/env"],
     "isolatedModules": true,
+    "skipLibCheck": true,
     "paths": {
       "~/*": ["./src/*"]
     }

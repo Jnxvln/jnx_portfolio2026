@@ -1,4 +1,4 @@
-import {createMemo, createSignal, For, Show} from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 
 type TagFilterProps = {
 	allTags: string[];
@@ -19,7 +19,6 @@ export default function TagFilter(props: TagFilterProps) {
 		return props.allTags
 			.filter((tag) => !selected.has(tag.toLowerCase()))
 			.filter((tag) => q === "" || tag.toLowerCase().includes(q));
-		// .slice(0, 8);
 	});
 
 	const addTag = (tag: string) => {
@@ -28,6 +27,7 @@ export default function TagFilter(props: TagFilterProps) {
 		setIsOpen(false);
 	};
 
+	// Enter adds an exact match if typed, otherwise the first suggestion
 	const handleKeyDown = (e: KeyboardEvent) => {
 		if (e.key === "Enter") {
 			e.preventDefault();
@@ -75,7 +75,7 @@ export default function TagFilter(props: TagFilterProps) {
 			<input
 				type="text"
 				name="tag-search"
-				placeholder="Filter by tag (e.g. SolidStart, Tailwind)..."
+				placeholder="Filter by tag (e.g. SolidStart, Tailwind)…"
 				class="w-full px-4 py-2 border rounded-lg"
 				value={query()}
 				onInput={(e) => {
@@ -83,7 +83,7 @@ export default function TagFilter(props: TagFilterProps) {
 					setIsOpen(true);
 				}}
 				onFocus={() => setIsOpen(true)}
-				onBlur={() => setTimeout(() => setIsOpen(false), 150)}
+				onBlur={() => setIsOpen(false)}
 				onKeyDown={handleKeyDown}
 				role="combobox"
 				aria-expanded={isOpen()}

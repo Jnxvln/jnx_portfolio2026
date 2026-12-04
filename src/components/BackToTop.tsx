@@ -1,5 +1,4 @@
-import {createSignal, onCleanup, onMount, Show} from "solid-js";
-import {isServer} from "solid-js/web";
+import { createSignal, onCleanup, onMount, Show } from "solid-js";
 
 export default function BackToTop() {
 	const [visible, setVisible] = createSignal(false);
@@ -8,20 +7,13 @@ export default function BackToTop() {
 		setVisible(window.scrollY > 400);
 	};
 
+	// onMount only runs in the browser, so window is safe here
 	onMount(() => {
-		if (isServer) return;
-		window.addEventListener("scroll", handleScroll, {passive: true});
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		onCleanup(() => window.removeEventListener("scroll", handleScroll));
 	});
 
-	onCleanup(() => {
-		if (isServer) return;
-		window.removeEventListener("scroll", handleScroll);
-	});
-
-	const scrollToTop = () => {
-		if (isServer) return;
-		window.scrollTo({top: 0, behavior: "smooth"});
-	}
+	const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
 	return (
 		<Show when={visible()}>

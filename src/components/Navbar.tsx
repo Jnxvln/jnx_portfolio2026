@@ -1,5 +1,5 @@
-import {createSignal, onMount, onCleanup} from "solid-js";
-import {useLocation} from "@solidjs/router";
+import { createSignal, onMount, onCleanup } from "solid-js";
+import { useLocation } from "@solidjs/router";
 
 export default function Navbar() {
 
@@ -26,9 +26,9 @@ export default function Navbar() {
 		<nav ref={navRef} class="bg-nav-bg sticky top-0 z-50">
 			<div class="max-w-5xl mx-auto px-0 sm:px-8">
 				<div class="flex items-center justify-between">
-					<a 
-						href="/" 
-						class={linkClass} 
+					<a
+						href="/"
+						class={linkClass}
 						classList={{"bg-nav-active": isActive("/")}}
 						onClick={() => setIsOpen(false)}
 					>

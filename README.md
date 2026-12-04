@@ -1,32 +1,39 @@
-# SolidStart
+# Justin Cox — Portfolio
 
-Everything you need to build a Solid project, powered by [`solid-start`](https://start.solidjs.com);
+My personal portfolio, live at [jnx-portfolio2026.vercel.app](https://jnx-portfolio2026.vercel.app/). It's deliberately simple: a short intro, a filterable list of projects, and a details page for each project.
 
-## Creating a project
+Built with [SolidStart](https://start.solidjs.com), SolidJS, TypeScript, and Tailwind CSS.
 
-```bash
-# create a new project in the current directory
-npm init solid@latest
+## Running locally
 
-# create a new project in my-app
-npm init solid@latest my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Requires Node 24+ and pnpm.
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev          # start the dev server
+pnpm build        # production build
+pnpm start        # run the production build
+pnpm typecheck    # check types
 ```
 
-## Building
+## Project structure
 
-Solid apps are built with _presets_, which optimise your project for deployment to different environments.
+```
+src/
+  data/Projects.json   All project content (cards and details pages)
+  routes/              One file per page (file-based routing)
+  components/          UI components
+  lib/                 Helpers and site-wide constants
+  types/               Shared TypeScript types
+public/images/         Thumbnails and details-page screenshots
+```
 
-By default, `npm run build` will generate a Node app that you can run with `npm start`. To use a different preset, add it to the `devDependencies` in `package.json` and specify in your `app.config.js`.
+## Adding a project
 
-## This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli)
+Add an entry to `src/data/Projects.json`. Its shape is defined by `ProjectType` in `src/types/project.ts`:
+
+- `slug` becomes the URL: `/projects/<slug>`
+- `stack` entries double as the tags on the Projects page filter
+- `pageContent` is a list of paragraph blocks, each with up to two images. The text supports inline markdown: `` `code` ``, `**bold**`, `*italic*`, and `[links](/url)`
+
+Without `pageContent`, the project's card links straight to its live site instead of a details page.
