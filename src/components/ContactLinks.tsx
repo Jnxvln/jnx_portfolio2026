@@ -1,5 +1,6 @@
-import { For, Show } from "solid-js";
-import { MailPlus } from "lucide-solid";
+import { type Component, For, Show } from "solid-js";
+import { FileMusic, Headphones, MailPlus } from "lucide-solid";
+import { MUSIC_LINKS } from "~/lib/site";
 
 export type Social = {
 	id: string;
@@ -9,7 +10,8 @@ export type Social = {
 	address?: string;
 	username?: string;
 	text?: string;
-	iconSrc?: string;
+	iconSrc?: string; // Image icon (brand logos)
+	icon?: Component<{ size?: number }>; // Or a Lucide icon
 };
 
 // To update contact info: change EMAIL_ADDRESS and/or edit the SOCIALS array.
@@ -34,6 +36,21 @@ export const SOCIALS: Social[] = [
 		href: "https://github.com/Jnxvln?tab=repositories",
 		username: "Jnxvln",
 		iconSrc: "/icons/github.png"
+	},
+	{
+		id: "audio",
+		name: "audio.com",
+		href: MUSIC_LINKS.audio,
+		username: "justinkcox",
+		text: "Listen to my music on audio.com",
+		icon: Headphones
+	},
+	{
+		id: "musescore",
+		name: "MuseScore",
+		href: MUSIC_LINKS.scores,
+		text: "Read my scores on MuseScore",
+		icon: FileMusic
 	},
 ];
 
@@ -62,6 +79,12 @@ const DisplayAspect = ({ social }: { social: Social }) => (
 				width={iconSize}
 				height={iconSize}
 			/>
+		</Show>
+		<Show when={social.icon}>
+			{(Icon) => {
+				const LucideIcon = Icon();
+				return <span class="text-accent" aria-hidden="true"><LucideIcon size={iconSize} /></span>;
+			}}
 		</Show>
 		<div class={social.isEmail ? 'pl-2 flex' : ''}>
 			{social.isEmail ? (
