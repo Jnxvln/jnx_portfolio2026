@@ -8,7 +8,8 @@ export default function NotFoundContent(props: { title?: string }) {
 
 	return (
 		<div class="px-8">
-			<PageMeta title={title()} />
+			{/* Error pages shouldn't claim a canonical address */}
+			<PageMeta title={title()} canonical={false} />
 			<HttpStatusCode code={404} />
 			<div class="py-5">
 				<PageTitle title={title()} />
