@@ -1,6 +1,7 @@
 import { clientOnly } from "@solidjs/start";
 import PageMeta from "~/components/PageMeta";
 import ViewProjectsBanner from "~/components/ViewProjectsBanner";
+import ZoomableImage from "~/components/ZoomableImage";
 
 // Client-only so Prism's highlighting doesn't run during server rendering
 const CodeBlock = clientOnly(() => import("~/components/CodeBlock"));
@@ -55,7 +56,11 @@ export default function Home() {
 					</header>
 					<div class="flex flex-col gap-4 md:flex-row">
 						<div>
-							<img class="w-auto max-w-75" src="/images/details/punchkit/punchkit_detail2.webp" alt="My ESP32 time clock prototype on a breadboard, wired to an RFID reader, a small OLED screen, and a buzzer" />
+							<ZoomableImage
+								src="/images/details/punchkit/punchkit_detail2.webp"
+								alt="My ESP32 time clock prototype on a breadboard, wired to an RFID reader, a small OLED screen, and a buzzer"
+								class="w-auto max-w-75"
+							/>
 						</div>
 
 						<div class="flex flex-col gap-3">
